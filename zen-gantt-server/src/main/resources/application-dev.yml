@@ -1,0 +1,39 @@
+# 开发环境配置 - 连接真实禅道数据库
+spring:
+  datasource:
+    dynamic:
+      primary: zentao
+      strict: false
+      datasource:
+        zentao:
+          url: jdbc:mysql://zentao.dtsimple.pro:3306/zentao?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&connectTimeout=10000&socketTimeout=30000
+          username: ims
+          password: "H7z%3%b*NP&ddK"
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          druid:
+            initial-size: 2
+            min-idle: 2
+            max-active: 10
+            max-wait: 60000
+            validation-query: SELECT 1
+            test-while-idle: true
+        local:
+          url: jdbc:h2:mem:localdb;DB_CLOSE_DELAY=-1;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+          username: sa
+          password:
+          driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    com.zengantt.server.mapper: debug
+    com.baomidou.dynamic.datasource: debug

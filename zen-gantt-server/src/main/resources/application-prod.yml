@@ -1,0 +1,24 @@
+# 生产环境配置（通过环境变量注入）
+spring:
+  datasource:
+    dynamic:
+      datasource:
+        zentao:
+          url: jdbc:mysql://${ZENTAO_DB_HOST}:${ZENTAO_DB_PORT}/${ZENTAO_DB_NAME}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=true
+          username: ${ZENTAO_DB_USER}
+          password: ${ZENTAO_DB_PASSWORD}
+        local:
+          url: jdbc:mysql://${LOCAL_DB_HOST:localhost}:${LOCAL_DB_PORT:3306}/${LOCAL_DB_NAME:zengantt_local}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=true
+          username: ${LOCAL_DB_USER}
+          password: ${LOCAL_DB_PASSWORD}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+logging:
+  level:
+    com.zengantt.server.mapper: warn
+    root: info

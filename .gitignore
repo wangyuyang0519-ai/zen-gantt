@@ -1,0 +1,43 @@
+# Compiled output
+zen-gantt-server/target/
+zen-gantt-web/dist/
+zen-gantt-web/node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local env files (should never be committed)
+.env
+.env.local
+.env.*.local
+
+# H2 database files (if using file mode)
+*.mv.db
+*.trace.db
+
+# Maven
+zen-gantt-server/.mvn/
+zen-gantt-server/mvnw
+zen-gantt-server/mvnw.cmd
+
+# Node
+zen-gantt-web/.vite/
+zen-gantt-web/*.local
+
+# Package files
+*.jar
+*.war
+*.zip
+*.tar.gz
